@@ -6,7 +6,7 @@
   "description": "PolyMirror \u2014 analyze large Polymarket traders and manually mirror their decisions with your own controlled amount.",
   "packageManager": "pnpm@10.33.0",
   "engines": {
-    "node": ">=20.10"
+    "node": "^20.19.0 || >=22.13.0"
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @polymirror/backend --filter @polymirror/extension dev",

@@ -1,0 +1,4 @@
+# TLS termination for the backend. WebSocket upgrades (/ws) are proxied automatically.
+{$DOMAIN} {
+	reverse_proxy backend:4000
+}

@@ -6,10 +6,11 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: polymirror
-      POSTGRES_PASSWORD: polymirror
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-polymirror}
       POSTGRES_DB: polymirror
     ports:
-      - '5432:5432'
+      # Loopback only: published Docker ports bypass ufw/firewalld on servers.
+      - '127.0.0.1:5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -28,11 +29,12 @@ services:
     environment:
       APP_ENV: production
       DATA_MODE: ${DATA_MODE:-demo}
-      DATABASE_URL: postgresql://polymirror:polymirror@postgres:5432/polymirror?schema=public
+      DATABASE_URL: postgresql://polymirror:${POSTGRES_PASSWORD:-polymirror}@postgres:5432/polymirror?schema=public
       CORS_ORIGINS: ${CORS_ORIGINS:-chrome-extension://*}
       LOG_LEVEL: info
     ports:
-      - '4000:4000'
+      # Loopback only; use docker-compose.prod.yml (HTTPS) to expose it, or BACKEND_BIND=0.0.0.0.
+      - '${BACKEND_BIND:-127.0.0.1}:4000:4000'
 
 volumes:
   pgdata:

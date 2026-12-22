@@ -83,7 +83,7 @@ packages/
 
 ## Установка
 
-Требования: Node.js ≥ 20.10 (рекомендуется 22), pnpm 10, PostgreSQL 14+ (или Docker), Chrome/Chromium ≥ 116.
+Требования: Node.js 22 LTS (≥ 22.13; подходит и 20.19+), pnpm 10, PostgreSQL 14+ (или Docker), Chrome/Chromium ≥ 116.
 
 ```bash
 pnpm install
@@ -199,7 +199,7 @@ pnpm test:e2e     # Playwright: собранное расширение в Chrom
 ## Production-развёртывание
 
 1. Поднимите PostgreSQL, задайте `DATABASE_URL`.
-2. Запустите backend: `docker compose up -d --build` или `pnpm build` + `node --env-file=.env apps/backend/dist/server.js` за reverse proxy с TLS (`TRUST_PROXY=true`).
+2. Запустите backend: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build` (Docker, автоматический HTTPS через Caddy; в корневом `.env` нужны `DOMAIN`, `POSTGRES_PASSWORD`, `CORS_ORIGINS`) или `pnpm build` + `node --env-file=.env apps/backend/dist/server.js` за reverse proxy с TLS (`TRUST_PROXY=true`).
 3. На каждом релизе выполняйте `pnpm db:deploy` (Docker-образ делает это при старте).
 4. Соберите расширение с HTTPS/WSS URL, ограничьте `host_permissions` вашим API, задайте `CORS_ORIGINS=chrome-extension://<id-расширения>`, опубликуйте в Chrome Web Store.
 5. Один watcher на базу данных (дублирующий опрос безопасен — вставки идемпотентны).
