@@ -83,7 +83,7 @@ Key design decisions:
 
 ## Installation
 
-Requirements: Node.js ≥ 20.10 (22 recommended), pnpm 10, PostgreSQL 14+ (or Docker), Chrome/Chromium ≥ 116.
+Requirements: Node.js 22 LTS (≥ 22.13; 20.19+ also works), pnpm 10, PostgreSQL 14+ (or Docker), Chrome/Chromium ≥ 116.
 
 ```bash
 pnpm install
@@ -201,7 +201,7 @@ Covered: trader analytics, ROI, P/L, win rate, drawdown, copy amount, percentage
 ## Production deployment
 
 1. Provision PostgreSQL; set `DATABASE_URL`.
-2. Build and run the backend (Docker): `docker compose up -d --build`, or `pnpm build` + `node --env-file=.env apps/backend/dist/server.js` behind a TLS-terminating reverse proxy (set `TRUST_PROXY=true`).
+2. Build and run the backend: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build` (Docker, with automatic HTTPS via Caddy; needs `DOMAIN`, `POSTGRES_PASSWORD` and `CORS_ORIGINS` in the root `.env`), or `pnpm build` + `node --env-file=.env apps/backend/dist/server.js` behind a TLS-terminating reverse proxy (set `TRUST_PROXY=true`).
 3. Run `pnpm db:deploy` on every release (the Docker image does this on start).
 4. Build the extension with HTTPS/WSS URLs, restrict `host_permissions` to your API origin, set `CORS_ORIGINS=chrome-extension://<your-extension-id>`, and publish via the Chrome Web Store.
 5. Run a single watcher instance per database (or accept duplicate polling — inserts are idempotent).
